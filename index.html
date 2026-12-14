@@ -877,10 +877,10 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .io{margin:0 auto;max-width:100%;font-family:Arial Greek,Arial,sans-serif}
 .io-h{font-size:17px;line-height:1.35;margin:0 auto 10px;max-width:900px;opacity:.8}
 .io-box{position:relative;margin:0 auto;width:min(100%,var(--w),calc((100vh - 270px) * var(--ar)));background:#fff;border-radius:2px}
-/* phone: the picture fills most of the screen height (same size on both sides); a wide one scrolls sideways */
+/* phone: the whole picture fits on the screen, between the bars, with room for the answer line (same size on both sides).
+   --used = what the top bar, the title, the answer line and the bottom bar take; deck.js measures it for each card */
 html.mobile .io-h{font-size:14px;margin-bottom:6px}
-html.mobile .io-sc{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * max(6px,env(safe-area-inset-left)));padding:0 6px}
-html.mobile .io-box{width:max(100%,min(calc((100svh - 250px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * var(--ar)),330vw),var(--mw))}
+html.mobile .io-box{width:min(100%,calc(max(180px,100svh - var(--used,260px) - env(safe-area-inset-bottom)) * var(--ar)))}
 html.mobile .io-ans{font-size:19px;margin:10px auto 6px}
 .io-box img{display:block;width:100% !important;max-width:none !important;max-height:none !important;height:auto;margin:0}
 .io-m{position:absolute;box-sizing:border-box;background:#ffeba2;border:1px solid #212121;pointer-events:none}
@@ -893,13 +893,13 @@ html.mobile .io-ans{font-size:19px;margin:10px auto 6px}
 .nightMode .io-tg{background:rgba(255,255,255,.12);color:#eee;border-color:rgba(255,255,255,.3)}
 .io-x{font-size:17px;margin:12px auto 0;max-width:820px;line-height:1.45}
 img.fig{max-width:min(100%,900px) !important;max-height:54vh !important;width:auto !important;height:auto !important;margin-top:10px;background:#fff}
-html.mobile img.fig{max-height:none !important}
+html.mobile img.fig{max-height:max(200px,calc(100svh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom))) !important}   /* a tall figure still fits between the bars */
 </style>
 </head>
 <body class="card">
 <div id="qa"><div class="deck-note">Loading the cards…</div></div>
 <div id="deck-ui"></div>
 <noscript>This page needs JavaScript.</noscript>
-<script src="deck.js?v=5433dca6"></script>
+<script src="deck.js?v=6ba8b909"></script>
 </body>
 </html>
