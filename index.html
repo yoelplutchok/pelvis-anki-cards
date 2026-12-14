@@ -876,9 +876,12 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <style>
 .io{margin:0 auto;max-width:100%;font-family:Arial Greek,Arial,sans-serif}
 .io-h{font-size:17px;line-height:1.35;margin:0 auto 10px;max-width:900px;opacity:.8}
-.io-box{position:relative;margin:0 auto;width:min(100%,var(--w),calc((100vh - 190px) * var(--ar)));background:#fff;border-radius:2px}
-.io.back .io-box{width:min(100%,var(--w),calc((100vh - 290px) * var(--ar)))}
-html.mobile .io-box{width:100%}
+.io-box{position:relative;margin:0 auto;width:min(100%,var(--w),calc((100vh - 270px) * var(--ar)));background:#fff;border-radius:2px}
+/* phone: the picture fills most of the screen height (same size on both sides); a wide one scrolls sideways */
+html.mobile .io-h{font-size:14px;margin-bottom:6px}
+html.mobile .io-sc{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * max(6px,env(safe-area-inset-left)));padding:0 6px}
+html.mobile .io-box{width:max(100%,min(calc((100svh - 250px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * var(--ar)),330vw),var(--mw))}
+html.mobile .io-ans{font-size:19px;margin:10px auto 6px}
 .io-box img{display:block;width:100% !important;max-width:none !important;max-height:none !important;height:auto;margin:0}
 .io-m{position:absolute;box-sizing:border-box;background:#ffeba2;border:1px solid #212121;pointer-events:none}
 .io-m.on{background:#ff8e8e}
@@ -897,6 +900,6 @@ html.mobile img.fig{max-height:none !important}
 <div id="qa"><div class="deck-note">Loading the cards…</div></div>
 <div id="deck-ui"></div>
 <noscript>This page needs JavaScript.</noscript>
-<script src="deck.js?v=e071513c"></script>
+<script src="deck.js?v=5433dca6"></script>
 </body>
 </html>
